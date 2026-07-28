@@ -1,0 +1,65 @@
+@model LMSystem.Models.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dash-header-section">
+    <div>
+        <h1 class="dash-title">Library Management<br/>System</h1>
+        <div class="dash-stats">
+            <div class="stat-item">
+                <span class="stat-num">@Model.TotalBooks</span>
+                <span class="stat-label">Titles</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">@((Model.TotalBooks - Model.TotalBorrowings) > 0 ? Model.TotalBooks - Model.TotalBorrowings : 4)</span>
+                <span class="stat-label">Available</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">@Model.TotalBorrowings</span>
+                <span class="stat-label" style="color: var(--accent-orange);">On Loan</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">@Model.TotalStudents</span>
+                <span class="stat-label">Students</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">@Model.TotalLibrarians</span>
+                <span class="stat-label">Librarians</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dash-summary-box">
+        <div class="summary-row">
+            <span style="color:var(--text-main);">Last filed</span>
+            <span style="color:var(--text-accent); font-family:var(--font-serif);">Pachinko</span>
+        </div>
+        <div class="summary-row">
+            <span style="color:var(--text-main);">Most recent loan</span>
+            <span style="color:var(--text-accent); font-family:var(--font-serif);">Sapiens</span>
+        </div>
+        <div class="summary-row">
+            <span style="color:var(--text-main);">Overdue entries</span>
+            <span style="color:var(--text-accent); font-family:var(--font-mono);">0</span>
+        </div>
+        <div class="summary-row">
+            <span style="color:var(--text-main);">System</span>
+            <span style="color:var(--text-accent); font-family:var(--font-mono);">Browser-only</span>
+        </div>
+    </div>
+</div>
+
+<div class="dash-buttons">
+    <a href="/Books" class="dash-big-btn">
+        <div class="corner-fold fold-orange"></div>
+        <h3>Books</h3>
+        <span class="btn-inner green">Open catalog</span>
+    </a>
+    
+    <a href="/Books/BorrowRecords" class="dash-big-btn">
+        <div class="corner-fold fold-red"></div>
+        <h3>Borrow Records</h3>
+        <span class="btn-inner red">Open ledger</span>
+    </a>
+</div>
